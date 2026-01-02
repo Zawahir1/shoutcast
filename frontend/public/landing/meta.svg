@@ -1,0 +1,48 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 103 22" width="103" height="22">
+	<title>meta-svg</title>
+	<defs>
+		<clipPath clipPathUnits="userSpaceOnUse" id="cp1">
+			<path d="m-20-20h142v62h-142z"/>
+		</clipPath>
+		<clipPath clipPathUnits="userSpaceOnUse" id="cp2">
+			<path d="m31.09 14.09c0 4.46-1.89 7.24-5.29 7.24-2.96 0-4.6-1.68-7.53-6.65l-1.5-2.57q-0.54-0.91-1.02-1.7c-0.92 1.65-2.26 4.04-2.26 4.04-3.21 5.68-5.01 6.88-7.52 6.88-3.49 0-5.57-2.75-5.57-7.11 0-6.97 3.82-13.55 8.81-13.55 2.45 0 4.5 1.2 6.95 4.36 1.78-2.44 3.75-4.36 6.26-4.36 4.75 0 8.67 6.13 8.67 13.42zm-16.91-6.12c-2.06-2.98-3.4-3.93-5.01-3.93-2.97 0-5.46 5.18-5.46 10.24 0 2.36 0.89 3.69 2.38 3.69 1.45 0 2.35-0.93 4.95-5.06 0 0 1.19-1.9 3.14-4.94zm11.69 10c1.54 0 2.29-1.34 2.29-3.65 0-6.06-2.64-10.99-5.95-10.99-1.59 0-2.93 1.27-4.55 3.8q0.67 1.02 1.4 2.22l1.8 3.04c2.82 4.59 3.53 5.58 5.01 5.58z"/>
+		</clipPath>
+		<clipPath clipPathUnits="userSpaceOnUse" id="cp3">
+			<path d="m31.19 0.56h-30.9v20.88h30.9z"/>
+		</clipPath>
+		<clipPath clipPathUnits="userSpaceOnUse" id="cp4">
+			<path d="m31.19 0.56h-30.9v20.88h30.9z"/>
+		</clipPath>
+		<image  width="32" height="22" id="img1" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAWCAMAAACWh252AAAAAXNSR0IB2cksfwAAAmRQTFRF////////8/n/AYL6AIH6PZ/8/v7/RZryA3fwAnnxAXrzAXv0AXz1+v3/////////////z+L5AmTfAGPfN4Xm+vz+kcn+AIH6A4P63u/+////D2zhg7Tv9vv/AIL7Foz7/f7/+Pv+AWTfAGTgSpLr8fj/AIH7AYL7/v//EG3hAGXhAGnkXKPx/v7/BIP6FYv7hrXwAGTfAGbiAGzoAHXvCIH2AID5ttv+AGXgAHLsAHrzAH73AX/4AX32Anz1AX73AH/4AID6A4L6e7DwAGfiAGbhAGfjAGjjAGrlAHHsAHr0AH74An32A3nxBHfvA3jxAnrzAnv0sNj9AGznAG7pAHPtAHv1AYD5A3nyBXHpBm/nBHPrA3bvAnnxAnvzAXz1AX72FYr69/r+AGzmAGvmAG3oAG/qAHHrAHTuAHnzBnLqB2riBmzkBW/nBHLrA3buAnjxAXrzAX31ib31AG/pAHDqAHPuAHbwAHnyAHz2AH/5B2nhBm3lBXDoz+j+AnPtAHLtAHjxAIL8HJD8CHrwB2jgBXLqBHXuX6/7AHXvAHfxAHjyAH32AIP87vf/0+b6CGnhCGffB2ffBmvjBm7mBXDpBHTtA3fwIo/4AHjyVq39KnzjCGbdB2viBHTsA3fvAnryDYT4AHv0AH33CGXdCGbeCGjgA4H5AH33h8T9cafsB2ngBYL5AH/4DYf6BmriAnnyGo37BYP55fL/6fL8A3Xtbrj80uj+V6z8XKDuBW7mAnfw+v3/DIf6CXPpBHLqBHPsA3jwF4v67/f/CHXr+fz/GY37AYH6Wq38YKj0BXjwGYj2ubBavwAAAMx0Uk5TUHBwcHBwcHBwcHBwcHAVtv////////////8w//////////////////////////////////////////////////////////////////////////////////////////////+2/////////////////////7b/////////////MLb//////////zC2//////////////////8wtv////////8wtv////8wtv///zC2////MLb///8wtv////8w//////////9wcHBwcHBwXyFl+gAAAg9JREFUeJxNkk1oU0EQx+cfeGk+mm5SFfugakIpSGvtpRaKYJUqeq4eehEkFw89il4UhFIE8aD4gVoMRRGJiAakIAG1flUrqIdiLUJo36s9JBrkJU2eCRHj7L7XkDnMzs7/t7M7w4LARkT4S02mwbFSCEKqpCCg5shetfkjw4ACNG/FUfwldiFQVW58sFwggoJbOYw8bWFVAQLIOoD+c+PqrfLeSsWnDgjymwqIglZdYIcETBmYEihEvzPg7aJf1vaiAnxt6u1UJw/sYNns/cLAALDOL6u7jX3awwCveUYoGJmHGPrRWZdtUZDTr2k/+7pHsQbZvWnEC2GsddatdplaWqLu3aqAtM9cYw2n1tvIiBbF1z6ZS1D3tvawFcEyTzH/T7OP4DzSdHgx9nIk8LF/wT7AXfptC9DBt2c0exQXHxGN0CbMtg7+TowHVe1ch/RpYex9HsftIi2T2Updb4YT1HLuDF1CudSxovuBWQbGcS/JYg8lyzbPpiWQJboOzEUQU0DiCpK1WxqRVNmunmQ3ldWzOcSqaZGpWRfw+Jp98MM3Z9I342o53fNi59yhqp7K1MwpPJ00G9/kznG13F/JFfT+VVnBnMazEw397pgbPMS0Z9fADW4TZyF8G/qDow30CZAavSwMTIxBzBxzkqg0/cmZhfebDdGXWgzw4N9hH9FbDDV/WprHMPBqkEL/AYDhqgZFB1qpAAAAAElFTkSuQmCC"/>
+		<linearGradient id="g1" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-8.636,-11.167,3.895,-3.012,18.048,11.681)">
+			<stop offset=".134" stop-color="#0869e1"/>
+			<stop offset=".873" stop-color="#0064e0"/>
+		</linearGradient>
+	</defs>
+	<style>
+		.s0 { fill: #1c2b33 } 
+		.s1 { fill: url(#g1) } 
+	</style>
+	<g id="Clip-Path" clip-path="url(#cp1)">
+		<g>
+			<path class="s0" d="m37.5 1.3h3.9l6.5 12 6.5-12h3.8v19.7h-3.2v-15.1l-5.7 10.4h-2.9l-5.7-10.4v15.1h-3.2z"/>
+			<path fill-rule="evenodd" class="s0" d="m68.3 21.3q-2.2 0-3.9-0.9-1.6-1-2.5-2.7-0.9-1.8-0.9-4 0-2.3 0.9-4 0.9-1.7 2.5-2.7 1.6-1 3.6-1 2.1 0 3.6 1 1.5 1 2.3 2.7 0.8 1.8 0.8 4.2v0.9h-10.6q0.3 1.8 1.4 2.8 1.1 1.1 2.9 1.1 1.4 0 2.4-0.5 1-0.4 1.9-1.2l1.7 2q-2.5 2.3-6.1 2.3zm2.3-11.6q-1-1-2.6-1-1.6 0-2.6 1-1.1 1-1.3 2.8h7.6q-0.2-1.8-1.1-2.8z"/>
+			<path class="s0" d="m78.5 8.9h-2.9v-2.6h2.9v-4.3h3v4.3h4.4v2.6h-4.4v6.6q0 1.7 0.6 2.4 0.5 0.7 1.8 0.7 0.6 0 1.1-0.1 0.4 0 0.9-0.1v2.5q-0.6 0.2-1.2 0.3-0.7 0.1-1.3 0.1-4.9 0-4.9-5.4z"/>
+			<path fill-rule="evenodd" class="s0" d="m101.6 21h-3v-2.1q-0.7 1.2-2 1.8-1.2 0.6-2.7 0.6-1.9 0-3.4-1-1.5-1-2.3-2.7-0.9-1.7-0.9-3.9 0-2.3 0.9-4 0.8-1.7 2.3-2.7 1.6-1 3.5-1 1.5 0 2.7 0.6c0.8 0.4 1.4 0.9 1.9 1.6v-1.9h3zm-3-9.5q-0.5-1.2-1.5-1.9-1.1-0.8-2.5-0.8-1.9 0-3 1.4-1.2 1.3-1.2 3.5 0 2.3 1.1 3.6 1.1 1.3 3 1.3 1.4 0 2.5-0.7 1.1-0.7 1.6-2z"/>
+			<g id="Clip-Path" clip-path="url(#cp2)">
+				<g>
+					<g id="Clip-Path" clip-path="url(#cp3)">
+						<g>
+							<g id="Clip-Path" clip-path="url(#cp4)">
+								<g>
+									<use  href="#img1" x="0" y="0"/>
+								</g>
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+			<path class="s1" d="m19.1 9.3c-3.9-6.4-6.5-8.6-9.9-8.6v3.3c2.2 0 3.9 1.8 7.6 8.1l0.2 0.4z"/>
+		</g>
+	</g>
+</svg>

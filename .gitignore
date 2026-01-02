@@ -1,0 +1,29 @@
+# General
+.DS_Store
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env
+.env.*
+!frontend/.env.local.example
+!frontend/.env.production.example
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.next/
+dist/
+build/
+coverage/
+
+# IDEs
+.vscode/
+.idea/

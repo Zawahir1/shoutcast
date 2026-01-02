@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+elevenlabs
+openai>=1.35.0
+websockets
+google-cloud-translate
+alembic
+psycopg2
+passlib[bcrypt]
+python-jose[cryptography]
+email-validator
+passlib
+python-jose[cryptography]
+python-dotenv
+stripe

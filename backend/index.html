@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Real-time Voice Router</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: #f9f9f9;
+    }
+    .container {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .row {
+      margin-bottom: 1rem;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    input, select, button {
+      padding: 0.5rem;
+      font-size: 1rem;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    button {
+      cursor: pointer;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      margin-top: 1rem;
+    }
+    button:disabled {
+      background: #ccc;
+    }
+    button.stop {
+      background: #dc3545;
+    }
+    #log, #transcripts {
+      margin-top: 2rem;
+      border: 1px solid #ddd;
+      padding: 1rem;
+      height: 200px;
+      overflow-y: auto;
+      background: #f0f0f0;
+      font-family: monospace;
+      white-space: pre-wrap;
+    }
+    .message {
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 0.5rem;
+    }
+    .stt {
+      color: #333;
+    }
+    .translation {
+      color: #007bff;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Real-time Voice Router</h1>
+
+    <div class="row">
+      <label>ElevenLabs Voice ID</label>
+      <input id="voiceId" type="text" placeholder="Enter Voice ID" value="21m00Tcm4TlvDq8ikWAM" />
+    </div>
+
+    <div class="row">
+      <button id="startBtn">Start Streaming</button>
+      <button id="stopBtn" class="stop" disabled>Stop Streaming</button>
+    </div>
+
+    <div id="transcripts"></div>
+    <div id="log"></div>
+  </div>
+
+  <script>
+    const API_BASE = "http://localhost:8001";
+
+    let ws = null;
+    let audioContext = null;
+    let processor = null;
+    let source = null;
+
+    let isRecording = false;
+    let nextStartTime = 0; // for TTS playback
+
+    function log(msg) {
+      const d = new Date().toLocaleTimeString();
+      const el = document.getElementById("log");
+      el.textContent += `[${d}] ${msg}\n`;
+      el.scrollTop = el.scrollHeight;
+    }
+
+    function addTranscript(text, type) {
+      const div = document.createElement("div");
+      div.className = `message ${type}`;
+      div.textContent = type === "stt" ? `You: ${text}` : `AI: ${text}`;
+      const container = document.getElementById("transcripts");
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    // Convert Float32 audio to Int16 PCM
+    function floatTo16BitPCM(input) {
+      const output = new Int16Array(input.length);
+      for (let i = 0; i < input.length; i++) {
+        const s = Math.max(-1, Math.min(1, input[i]));
+        output[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
+      }
+      return output.buffer;
+    }
+
+    async function startSession() {
+      const voiceId = document.getElementById("voiceId").value.trim();
+      if (!voiceId) {
+        alert("Voice ID required");
+        return;
+      }
+
+      try {
+        // 1. Create session on backend
+        const res = await fetch(`${API_BASE}/api/live/sessions`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            voice_id: voiceId,
+            source_lang: "English",
+            target_lang: "Urdu"
+          })
+        });
+
+        if (!res.ok) {
+          const text = await res.text();
+          throw new Error(`Session create failed: ${res.status} ${text}`);
+        }
+
+        const data = await res.json();
+        log(`Session created: ${data.session_id}`);
+        log(`WS URL: ${data.websocket_url}`);
+
+        // 2. Connect WebSocket to backend
+        ws = new WebSocket(data.websocket_url);
+        ws.binaryType = "arraybuffer";
+
+        ws.onopen = () => {
+          log("WebSocket connected.");
+          startAudioCapture();
+          document.getElementById("startBtn").disabled = true;
+          document.getElementById("stopBtn").disabled = false;
+        };
+
+        ws.onmessage = async (event) => {
+  if (typeof event.data === "string") {
+    try {
+      const msg = JSON.parse(event.data);
+
+      if (msg.type === "transcription") {
+        // 🔵 Only show completed segments
+        if (msg.is_final) {
+          addTranscript(msg.text, "stt");
+        }
+        // else: ignore partials (or show them somewhere else if you want)
+      } else if (msg.type === "translation") {
+        addTranscript(msg.text, "translation");
+      } else if (msg.type === "status") {
+        log(msg.message);
+      } else if (msg.type === "error") {
+        log(`Error from server: ${msg.message}`);
+      }
+    } catch (err) {
+      console.error("Error parsing JSON from server:", err);
+    }
+  } else {
+    // Binary audio data (PCM16 from ElevenLabs)
+    playAudioChunk(event.data);
+  }
+};
+
+        ws.onclose = () => {
+          log("WebSocket closed.");
+          stopSessionInternal(false);
+        };
+
+        ws.onerror = (err) => {
+          console.error("WS error:", err);
+          log("WebSocket error (see console).");
+        };
+
+      } catch (e) {
+        console.error(e);
+        log(`Error: ${e}`);
+      }
+    }
+
+    async function startAudioCapture() {
+      // Capture mic at ~24kHz mono
+      audioContext = new (window.AudioContext || window.webkitAudioContext)({
+        sampleRate: 16000
+      });
+
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          channelCount: 1,
+          echoCancellation: true,
+          autoGainControl: true,
+          noiseSuppression: true
+        }
+      });
+
+      const input = audioContext.createMediaStreamSource(stream);
+
+      // 4096 samples @ 24kHz ~= 170 ms per buffer
+      processor = audioContext.createScriptProcessor(4096, 1, 1);
+
+      processor.onaudioprocess = (e) => {
+        if (!ws || ws.readyState !== WebSocket.OPEN) return;
+        const inputData = e.inputBuffer.getChannelData(0);
+        const pcmData = floatTo16BitPCM(inputData);
+        ws.send(pcmData);
+      };
+
+      input.connect(processor);
+      processor.connect(audioContext.destination); // required so onaudioprocess fires in Chrome
+
+      isRecording = true;
+      log("Recording started. Speak into your mic...");
+    }
+
+    function playAudioChunk(arrayBuffer) {
+      if (!audioContext) return;
+
+      // ElevenLabs returns PCM16 at 16kHz (pcm_16000)
+      const sampleRate = 16000;
+      const int16Data = new Int16Array(arrayBuffer);
+      const float32Data = new Float32Array(int16Data.length);
+
+      for (let i = 0; i < int16Data.length; i++) {
+        float32Data[i] = int16Data[i] / 32768.0;
+      }
+
+      const buffer = audioContext.createBuffer(1, float32Data.length, sampleRate);
+      buffer.getChannelData(0).set(float32Data);
+
+      const sourceNode = audioContext.createBufferSource();
+      sourceNode.buffer = buffer;
+      sourceNode.connect(audioContext.destination);
+
+      const currentTime = audioContext.currentTime;
+      if (nextStartTime < currentTime) {
+        nextStartTime = currentTime;
+      }
+      sourceNode.start(nextStartTime);
+      nextStartTime += buffer.duration;
+    }
+
+    function stopSessionInternal(closedByUser = true) {
+      if (isRecording) {
+        isRecording = false;
+        if (processor) processor.disconnect();
+        if (source) source.disconnect();
+        if (audioContext) audioContext.close();
+        processor = null;
+        source = null;
+        audioContext = null;
+      }
+
+      if (ws && closedByUser && ws.readyState === WebSocket.OPEN) {
+        ws.close();
+      }
+
+      document.getElementById("startBtn").disabled = false;
+      document.getElementById("stopBtn").disabled = true;
+      log("Session stopped");
+    }
+
+    function stopSession() {
+      stopSessionInternal(true);
+    }
+
+    document.getElementById("startBtn").onclick = startSession;
+    document.getElementById("stopBtn").onclick = stopSession;
+  </script>
+</body>
+</html>

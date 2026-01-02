@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "peppy-freedom-479213-k5",
+  "private_key_id": "afcd251d12e9f0e682f76d6fc190256ce6f32fa4",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDTvpoDB4/bHhhB\n0BXcJKNaRFjqmnMTxCbm5Pj0RfG7ocuDEV+iAekLu/VJkyjaGIwcnOxHzg/Fj6Z/\nzjHb8St9YWnBr00K/qAfoc/YE7cxoJ6GPnb4k0PWGT12fbkRI2LZnkRTumW6YVeY\naQuvAw17J+gFyZIRMs6acs/d+MF4c0oWgb7IlxLkrUcKXnMpA9kSKYmE69zf47CX\n5HSfQtXQ0/71Ps0DhL4IcMFpOHylTvHjpiFH/RVOEvEE/ONRggaw79wVIT+4Y22r\n0uXrYYS8ExM3DROh/K6l29T8WY5cBdV3qJ9H76T/NZMn3fbtUCw8AqoJGEHL5AbT\nra+BLDadAgMBAAECggEAASeL8zpoU6S1jl/abJgbk8T3DG8eTnkfJxzenTL8TKYk\n5IdwE15HXNfjBe9RLczqNFRQYTnoz+k7d0M/Fy9rNjgl6QvzBiKMTSUDAFpvjX2O\nN3QQL5u9r0yak2lMAdMLFVmiTKO6mMdCxLa04DbbHHHacyF/zN0sRyM8RvfW2xu9\n2OzVH7NZEl1MI4pLQErLUrEqGa/EnAcjjjLsstdE6RFDsuYcomtOeqTxe7r/a3s4\nuDnkgYIyuHQG9ARFnqfjJov5nJ85c3EIWyPtF4j1IsKCtAXA2I4PYphb3qV0Uk4l\n9RWsfa+VZA5+b13IbPb0eJZPrxZ3UR1K7XUqyIz24QKBgQD5a5APoHU0Q4RrbPHZ\nXs8gB2/P8X295LcTt7A8tyGePL8BYr4hmr4VFFIZbjBsqgGpg1q39u0Ew0O3igpN\n3hu+bM3IgBCj7R3cY2UMGgI2fjVlGMEAp/OAtAosN6qZJLVKmrFuMpGg6sT1UO8e\n3ZUxo4nXq6k5mhUbo4dq4Wm9tQKBgQDZVJmM2RQS4abqCXVTCxeUCh88/8DI5oIq\n56AUzrUqrCdke9+8VsTEuNCcixWFV63Vv6adQo2Z1wZ4DnExG8rcd1OJLqOQqasr\nbLIvb+ar1eOQtYgeQ9+TlE+DEhS3IJtNl0XjW54MMgMWlDG23r1k0WlZ5vOzDc3H\nf6z+dBNmSQKBgHvWLvnDRk4Ds8yOk+nEC/ywFJDfKvpMg6WTjzomBtgE+yTZ/OK8\nbOIUa8rajcp2AktCv5kVTYsO1CFdtU4CGC5M4UNKanipcykIZJREmZKqySH/z1vf\nB6SAP4jCvr44npaDBdNb4jhOOCpA2+isRbYWp4rgXS4PVamaYNLtRk39AoGBANVJ\nv8CJMrgtGSDK04gCdMtm+61j2pHQF6N/2o1RKF+OwMJPCA7QoR/nuWRI44APwpzq\nD9x6enmmm8Srd88YVYj02tjhGslYmpJthJolmh6+NS3J2qLJPdyaS0Z5MjdfGsuV\nUJOHUJ7rXjiEjB3Kj9kn49rFXBo3y+KknOTEil1xAoGAIegZXC+oVoKRlzIdKFou\nQ0zTuD6kg/L8+yb+oObbZL0XED4UzCUZrtQc9nDy8yjJfmPP6cwN54rdjHPcGDFY\ndYHiSHghPrf+gl2JloKmb6EPjwZHyUUF+hBCDCUVsETji3V2rTu1EmpCyS3HE+Ib\nKdmnrzmk360iuL6Zhrh27sQ=\n-----END PRIVATE KEY-----\n",
+  "client_email": "zawahir@peppy-freedom-479213-k5.iam.gserviceaccount.com",
+  "client_id": "116324091497289272724",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/zawahir%40peppy-freedom-479213-k5.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
